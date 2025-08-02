@@ -1,0 +1,49 @@
+class PlantCard extends StatelessWidget {
+  final String name;
+  final double price;
+  final String imageUrl;
+
+  PlantCard({required this.name, required this.price, required this.imageUrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => PlantDetailScreen(
+              plantName: name,
+              category: 'Indoor', // Example category
+              type: 'Succulent', // Example type
+              imageUrl: imageUrl,
+              description: 'Aloe Vera is a succulent plant species of the genus Aloe.',
+              light: 'Bright, indirect light',
+              water: 'Every 2-3 weeks',
+              temperature: '60-75°F',
+            ),
+          ),
+        );
+      },
+      child: Card(
+        margin: EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            Image.network(imageUrl),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                name,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ),
+            Text(
+              '\$${price.toStringAsFixed(2)}',
+              style: TextStyle(color: Colors.green),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
